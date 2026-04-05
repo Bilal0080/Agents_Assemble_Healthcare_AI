@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "A FHIR-compliant patient resource.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "array", "items": { "type": "object" } },
+        "birthDate": { "type": "string", "format": "date" },
+        "gender": { "type": "string", "enum": ["male", "female", "other", "unknown"] }
+      },
+      "required": ["id", "name"]
+    },
+    "Condition": {
+      "title": "Condition",
+      "description": "A clinical condition, problem, or diagnosis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "code": { "type": "string" },
+        "onsetDateTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "code"]
+    }
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": "Patient",
+      "description": "Stores patient demographics."
+    },
+    "/patients/{patientId}/conditions/{conditionId}": {
+      "schema": "Condition",
+      "description": "Stores clinical conditions for a patient."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Agents Assemble: Healthcare AI Endgame",
+  "description": "A comprehensive FHIR-compliant clinical management platform for patient records, medications, lab results, and conditions, featuring real-time updates and SHARP context integration.",
+  "requestFramePermissions": ["geolocation"]
+}
